@@ -5,6 +5,6 @@ build
 **/__pycache__
 .ipch
 
-B_SECRET.h
+main/B_SECRET.h
 certs/*
-!certs/*.md
+!certs/README.md

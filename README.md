@@ -1,7 +1,7 @@
 # BarnaNet - LedController
 
 ## TODO
-- [ ] Combine test scripts and make it interactive
+- [x] Combine test scripts and make it interactive
 - [ ] Cleanup
 
 ## Developement in docker
@@ -32,6 +32,8 @@
 		6. Delete the temp file containing the token
 		7. Push the changes and recreate the codespace from scratch to apply the new permissions
 - Code highlighting and code completion doesn't work in codespaces for some reason
+	- https://github.com/microsoft/vscode-cpptools/discussions/9164
+	- https://github.com/microsoft/vscode-cpptools/issues/11664
 	- The main cuplrits were pylance and the cpptools extension
 	- Only the cpptools extension throws errors in the output: `uv_pipe_bind failed with ret = -13 Failed to spawn IntelliSense process: -2147467259`
 		- The -13 error code means permission denied (EACCESS)
@@ -53,6 +55,17 @@ Windows WSL does not support USB passthrough. To get around this, a [remote seri
 1. Download the [esptool](https://github.com/espressif/esptool) utility from either [github](https://github.com/espressif/esptool/releases) or [pip](https://pypi.org/project/esptool/)
 2. Run the RFC2217 server on the host machine: `esp_rfc2217_server -v -p 4000 COM4`
 3. Flash or monitor the device `idf.py --port rfc2217://host.docker.internal:4000?ign_set_control flash`
+
+### Partition table
+- Needed to change it as the project was growing out of the default
+- Changed in the menuconfig to the large factory app partition with no OTA
+- [Partition Table docs](https://docs.espressif.com/projects/arduino-esp32/en/latest/tutorials/partition_table.html)
+
+|Name     |Type |SubType |Offset  |Size  |
+|---------|-----|--------|--------|-----:|
+|nvs      |data |nvs     |0x9000  |24K   |
+|phy_init |data |phy     |0xf000  |4K    |
+|factory  |app  |factory |0x10000 |1500K |
 
 ### QEMU emulation
 - [Docs](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tools/qemu.html)

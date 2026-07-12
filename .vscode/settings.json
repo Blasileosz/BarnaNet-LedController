@@ -11,7 +11,8 @@
 	"python.defaultInterpreterPath": "/opt/esp/python_env/idf5.5_py3.12_env/bin/python",
 	"python.analysis.exclude": [
 		"**/build"
-	]
+	],
+	"idf.currentSetup": "/opt/esp/idf"
 	//"C_Cpp.intelliSenseCachePath": "/workspaces/BarnaNet-LedController/.ipch/cppbullshit",
 	//"C_Cpp.loggingLevel": "Debug",
 	//"C_Cpp.intelliSenseCacheSize": 5120 // 5GB

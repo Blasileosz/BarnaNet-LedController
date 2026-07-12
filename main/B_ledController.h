@@ -31,6 +31,8 @@ static_assert(CONFIG_B_GREEN_PIN != CONFIG_B_BLUE_PIN);
 
 #define B_LED_UPDATE_HZ 40
 
+// TODO: Clamp current draw
+
 enum B_LED_COMMAND_IDS {
 	B_LED_COMMAND_STATE,
 	B_LED_COMMAND_COLOR,
@@ -44,7 +46,7 @@ enum B_LED_FUNCTIONS {
 	B_LED_FUNCTION_ENUM_SIZE
 };
 
-struct B_ledState {
+struct B_LedState {
 	bool isOn;
 
 	uint8_t functionID; // Also stores the color transition state
@@ -53,6 +55,9 @@ struct B_ledState {
 	B_color_t color; // If on a gradual function (like rainbow), this should follow the color of the strip, to be able to transition from that when a color command is received
 	B_color_t previousColor;
 
+	// TODO: Consider changing to uint32_t for more precision
+	// This would allow longer transitions
+	// For example a 30 min transition from sunset to night mode
 	uint16_t timer; // milliseconds
 };
 

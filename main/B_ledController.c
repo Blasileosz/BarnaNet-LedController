@@ -12,7 +12,7 @@ static B_color_t rainbow[] = {
 	{255, 0, 0}	// Red
 };
 
-static struct B_ledState ledState = { 0 };
+static struct B_LedState ledState = { 0 };
 
 
 static void B_SetUpPwmChannels()
@@ -95,10 +95,10 @@ static void B_LoadLedStateFromNVS()
 		return;
 	} else ESP_ERROR_CHECK(err);
 
-	// Check if the buffer size matches the B_ledState structure size
-	if (requiredBufferSize != sizeof(struct B_ledState)) {
+	// Check if the buffer size matches the B_LedState structure size
+	if (requiredBufferSize != sizeof(struct B_LedState)) {
 		// Structure does not align, probably changed, do not load
-		ESP_LOGW(ledControllerTag, "B_ledState struct size and NVS buffer size doesn't match, erasing flash");
+		ESP_LOGW(ledControllerTag, "B_LedState struct size and NVS buffer size doesn't match, erasing flash");
 		nvs_erase_key(nvsHandle, B_LED_NVS_BUFFER);
 		nvs_commit(nvsHandle);
 		nvs_close(nvsHandle);
@@ -117,7 +117,7 @@ static void B_SaveLedStateToNVS()
 	nvs_handle_t nvsHandle;
 	ESP_ERROR_CHECK(nvs_open(B_LED_NVS_NAMESPACE, NVS_READWRITE, &nvsHandle));
 
-	ESP_ERROR_CHECK(nvs_set_blob(nvsHandle, B_LED_NVS_BUFFER, &ledState, sizeof(struct B_ledState)));
+	ESP_ERROR_CHECK(nvs_set_blob(nvsHandle, B_LED_NVS_BUFFER, &ledState, sizeof(struct B_LedState)));
 
 	ESP_ERROR_CHECK(nvs_commit(nvsHandle));
 	

@@ -10,7 +10,7 @@
 ### STATE
 - ID: 0
 - OP: GET
-	- Request layout: `No data required`
+	- Request layout: No data required
 	- Response layout: `[IS_ON, FUNCTION_ID, FUNCTION_SPEED_HIGH, FUNCTION_SPEED_LOW, RED, GREEN, BLUE]`
 		- IS_ON: A boolean value indicating if the light is on
 		- FUNCTION_ID: The id of the function currently selected (the value is 0 if the light is a static color)

@@ -2,5 +2,5 @@
 
 ## Required Certificates
 - `DigiCertGlobalRootG2.crt.pem`: The Azure root CA
-- `BB0.crt`: The device certificate
-- `BB0.key`: The device private key
+- `{B_MQTT_DEVICE_ID}.crt`: The device certificate
+- `{B_MQTT_DEVICE_ID}.key`: The device private key
