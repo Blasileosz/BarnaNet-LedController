@@ -1,18 +1,27 @@
 {
+	"cmake.generator": "Ninja",
+	"cmake.buildDirectory": "${workspaceFolder}/build",
+	"cmake.configureOnOpen": false,
+
 	"idf.openOcdConfigs": [
 		"board/esp32-wrover-kit-3.3v.cfg"
 	],
+	"idf.pythonInstallPath": "/opt/esp/python_env/idf5.5_py3.12_env/bin/python",
+	"idf.currentSetup": "/opt/esp/idf",
+
+	"python.defaultInterpreterPath": "/opt/esp/python_env/idf5.5_py3.12_env/bin/python",
+	"python.analysis.exclude": [
+		"**/__pycache__",
+		"**/build",
+		"**/.ipch"
+	],
+
 	"sonarlint.pathToCompileCommands": "${workspaceFolder}/build/compile_commands.json",
 	"files.associations": {
 		"*.h": "c",
 		"*.c": "c"
 	},
-	"idf.pythonInstallPath": "/opt/esp/python_env/idf5.5_py3.12_env/bin/python",
-	"python.defaultInterpreterPath": "/opt/esp/python_env/idf5.5_py3.12_env/bin/python",
-	"python.analysis.exclude": [
-		"**/build"
-	],
-	"idf.currentSetup": "/opt/esp/idf"
+	
 	//"C_Cpp.intelliSenseCachePath": "/workspaces/BarnaNet-LedController/.ipch/cppbullshit",
 	//"C_Cpp.loggingLevel": "Debug",
 	//"C_Cpp.intelliSenseCacheSize": 5120 // 5GB

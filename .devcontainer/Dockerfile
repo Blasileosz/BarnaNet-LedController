@@ -72,5 +72,8 @@ ENV ESPPORT="rfc2217://host.docker.internal:4000?ign_set_control"
 RUN git config --global --add safe.directory /workspaces/BarnaNet-LedController/components/BarnaNetLibrary
 RUN git config --global --add safe.directory /workspaces/BarnaNet-LedController
 
+# Configure git to avoid unsafe repository errors in devcontainer for openthread submodule
+RUN git config --global --add safe.directory /opt/esp/idf/components/openthread/openthread
+
 # Configure git to handle line endings correctly
 RUN git config --global core.autocrlf true
