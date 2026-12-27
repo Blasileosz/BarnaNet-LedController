@@ -1,3 +1,6 @@
 [submodule "components/BarnaNetLibrary"]
 	path = components/BarnaNetLibrary
 	url = https://github.com/Blasileosz/BarnaNetLibrary
+[submodule "BarnaNet-APIClient"]
+	path = BarnaNet-APIClient
+	url = https://github.com/Blasileosz/BarnaNet-APIClient.git

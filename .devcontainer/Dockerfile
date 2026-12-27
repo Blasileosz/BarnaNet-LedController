@@ -59,21 +59,21 @@ RUN python ${IDF_PATH}/tools/idf_tools.py install qemu-xtensa qemu-riscv32
 # Install python packages needed for the api explorer
 # The python in esp/python_env/python and python3 and python3.12 is a link to the /usr/bin/python
 # The export script was complaining about IDF_PATH not being set when it is (it is set in the base container). Setting IDF_PATH_FORCE to 1 to bypass that check.
+# You may think that this would work: RUN python ${IDF_PATH}/tools/idf_tools.py install textual pyperclip --no--
+# To be fair, the QUEMU packages don't get installed into the venv...
 RUN export IDF_PATH_FORCE=1 && . /opt/esp/idf/export.sh && python -m pip install textual pyperclip
 
-ENV PYTHONPATH="/workspaces/BarnaNet-LedController/components/BarnaNetLibrary/api:${PYTHONPATH}"
-ENV PYTHONPATH="/workspaces/BarnaNet-LedController/api:${PYTHONPATH}"
+ENV PYTHONPATH="/workspaces/BarnaNet-LedController/BarnaNet-APIClient/src:${PYTHONPATH}"
+ENV PYTHONPATH="/workspaces/BarnaNet-LedController/BarnaNet-APIClient/test:${PYTHONPATH}"
+ENV PYTHONPATH="/workspaces/BarnaNet-LedController/BarnaNet-APIClient/explorer:${PYTHONPATH}"
 
 # Add remote port to env
 # Changing it in bash: export ESPPORT="rfc2217://host.docker.internal:4000?ign_set_control"
 ENV ESPPORT="rfc2217://host.docker.internal:4000?ign_set_control"
 
-# Configure git to avoid unsafe repository errors in devcontainer
-RUN git config --global --add safe.directory /workspaces/BarnaNet-LedController/components/BarnaNetLibrary
-RUN git config --global --add safe.directory /workspaces/BarnaNet-LedController
-
-# Configure git to avoid unsafe repository errors in devcontainer for openthread submodule
-RUN git config --global --add safe.directory /opt/esp/idf/components/openthread/openthread
-
-# Configure git to handle line endings correctly
-RUN git config --global core.autocrlf true
+# Configure git to avoid unsafe repository errors and handle line endings correctly
+RUN git config --global --add safe.directory /workspaces/BarnaNet-LedController/components/BarnaNetLibrary \
+  && git config --global --add safe.directory /workspaces/BarnaNet-LedController/BarnaNet-APIClient \
+  && git config --global --add safe.directory /workspaces/BarnaNet-LedController \
+  && git config --global --add safe.directory /opt/esp/idf/components/openthread/openthread \
+  && git config --global core.autocrlf true

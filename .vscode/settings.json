@@ -9,6 +9,7 @@
 	"idf.pythonInstallPath": "/opt/esp/python_env/idf5.5_py3.12_env/bin/python",
 	"idf.currentSetup": "/opt/esp/idf",
 
+	"python.analysis.typeCheckingMode": "strict",
 	"python.defaultInterpreterPath": "/opt/esp/python_env/idf5.5_py3.12_env/bin/python",
 	"python.analysis.exclude": [
 		"**/__pycache__",
